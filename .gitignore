@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+__pycache__/
+*.user
+*.bak*
+timelight_combat_audio_status.json
+timelight-combat-audio.json

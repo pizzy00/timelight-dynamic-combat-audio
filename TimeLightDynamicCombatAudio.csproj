@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    TimeLight Dynamic Combat Audio [MeitouClient Only] 1.4.0:
+    Standalone procedural combat audio mod (weapon-aware sword swings, forged-steel clashes,
+    arrow/bolt/harpoon acoustics with Doppler fly-bys, sex/race battle voices, creature combat foley,
+    real-time varispeed slow-mo/turbo, TTS voice ducking, on-camera/squad focus, and Wwise town hammer/lockpick mute firewall)
+    for MeitouClient 0.43.3.
+    GPL-3.0-or-later.
+
+    Build:   dotnet build -c Release -p:GameDir=<folder that holds MeitouClient.dll>
+    Output:  out\TimeLightDynamicCombatAudio\
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>TimeLightDynamicCombatAudio</AssemblyName>
+    <RootNamespace>TimeLightCombatAudio</RootNamespace>
+    <Version>1.4.0</Version>
+    <Product>TimeLight Dynamic Combat Audio [MeitouClient Only]</Product>
+    <AssemblyTitle>TimeLight Dynamic Combat Audio [MeitouClient Only]</AssemblyTitle>
+    <Description>Standalone procedural dynamic combat audio (weapon swings, steel clashes, bolts/harpoons, battle voices, creature foley, varispeed slow-mo, TTS ducking, and Wwise town hammer/lockpick mute) for Kenshi on MeitouClient</Description>
+    <Company>TimeLight contributors</Company>
+    <Copyright>Copyright (C) 2026 TimeLight contributors. GPL-3.0-or-later.</Copyright>
+    <LangVersion>13</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/TimeLightDynamicCombatAudio</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\timelight-mod-studio\meitou-0.43.3-win-x64\Meitou-0.43.3-win-x64\</GameDir>
+    <PackageDir Condition="'$(PackageDir)' == ''">$(MSBuildThisFileDirectory)out\TimeLightDynamicCombatAudio\</PackageDir>
+    <GameFolder>$([MSBuild]::EnsureTrailingSlash('$(GameDir)'))</GameFolder>
+    <ModFolder>$([MSBuild]::EnsureTrailingSlash('$(PackageDir)'))</ModFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="out\**;checks\**;refs\**;webgui\**;deploy\**;release\**;package\**" />
+    <None Remove="out\**;checks\**;refs\**;webgui\**;deploy\**;release\**;package\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Private.CoreLib"><HintPath>$(GameFolder)System.Private.CoreLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Runtime"><HintPath>$(GameFolder)System.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(GameFolder)netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Collections"><HintPath>$(GameFolder)System.Collections.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Collections.Concurrent"><HintPath>$(GameFolder)System.Collections.Concurrent.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Linq"><HintPath>$(GameFolder)System.Linq.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Console"><HintPath>$(GameFolder)System.Console.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(GameFolder)System.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Numerics.Vectors"><HintPath>$(GameFolder)System.Numerics.Vectors.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Runtime.InteropServices"><HintPath>$(GameFolder)System.Runtime.InteropServices.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Runtime.Loader"><HintPath>$(GameFolder)System.Runtime.Loader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Threading"><HintPath>$(GameFolder)System.Threading.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(GameFolder)System.Text.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.RegularExpressions"><HintPath>$(GameFolder)System.Text.RegularExpressions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.ObjectModel"><HintPath>$(GameFolder)System.ObjectModel.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Runtime.Intrinsics"><HintPath>$(GameFolder)System.Runtime.Intrinsics.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="0Harmony"><HintPath>$(GameFolder)0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MeitouClient"><HintPath>$(GameFolder)MeitouClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Core"><HintPath>$(GameFolder)Meitou.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Data"><HintPath>$(GameFolder)Meitou.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Simulation"><HintPath>$(GameFolder)Meitou.Simulation.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameFolder)MeitouClient.dll')" Text="No MeitouClient.dll in '$(GameFolder)'. Build with -p:GameDir=&lt;folder holding MeitouClient.dll&gt;." />
+    <Error Condition="!Exists('$(GameFolder)0Harmony.dll')" Text="No 0Harmony.dll in '$(GameFolder)'." />
+  </Target>
+
+  <Target Name="PackageMod" AfterTargets="Build">
+    <MakeDir Directories="$(ModFolder)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildThisFileDirectory)package\meitou.json;$(MSBuildThisFileDirectory)package\TimeLightDynamicCombatAudio.mod" DestinationFolder="$(ModFolder)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)README.txt;$(MSBuildThisFileDirectory)CHANGELOG.md;$(MSBuildThisFileDirectory)LICENSE" DestinationFolder="$(ModFolder)" Condition="Exists('$(MSBuildThisFileDirectory)README.txt') And Exists('$(MSBuildThisFileDirectory)LICENSE')" />
+    <MakeDir Directories="$(ModFolder)webgui" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)webgui\audio_webgui.py;$(MSBuildThisFileDirectory)webgui\index.html" DestinationFolder="$(ModFolder)webgui" Condition="Exists('$(MSBuildThisFileDirectory)webgui\audio_webgui.py')" />
+    <Message Importance="high" Text="TimeLight Dynamic Combat Audio mod folder: $(ModFolder)" />
+  </Target>
+</Project>

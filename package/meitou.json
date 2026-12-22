@@ -1,0 +1,9 @@
+{
+  "id": "timelight-dynamic-combat-audio",
+  "name": "TimeLight Dynamic Combat Audio [MeitouClient Only]",
+  "apiVersion": 4,
+  "entry": "TimeLightCombatAudio.CombatAudioEntry",
+  "assemblies": ["TimeLightDynamicCombatAudio.dll"],
+  "version": "1.4.0",
+  "gameVersion": ">=0.43.3 <0.43.4"
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Injury voices | TimeLight Dynamic Combat Audio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121617;color:#f3ecdf;font:15px system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:clamp(22px,5vw,66px) 20px}
+header,footer,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+small,.num{font:600 11px ui-monospace,monospace;letter-spacing:.12em;color:#e7b678;text-transform:uppercase}
+h1{font:normal clamp(40px,6vw,65px) Georgia,serif;letter-spacing:-.04em;margin:14px 0 8px}
+p{margin:0 0 23px;color:#c2c3bb;line-height:1.55}
+.controls{padding:13px 0;border-block:1px solid #374140;min-height:65px}output{flex:1;min-width:200px;font-weight:500}
+button{cursor:pointer;font:inherit;color:inherit;border-radius:6px;background:#252d2e;border:1px solid #354240;padding:9px 13px}
+button:hover,button:focus-visible{background:#38443f;outline:1px solid #f4bf80}
+button.playing,#all{background:#eab977;color:#141817}
+section{display:grid;gap:8px;grid-template-columns:110px repeat(6,1fr);margin:10px 0}
+section button{font-size:12px;font-weight:600;padding:11px 5px;min-width:0}
+section .voice{background:transparent;border-color:transparent;text-align:left;font-size:14px}
+.voice span{color:#ecbb79;font-size:12px}
+svg{display:block;width:100%;height:31px;margin-bottom:6px;color:var(--ink)}
+.playing svg{color:#252d2e}
+#bank{padding:8px 0 12px}
+footer{font-size:12px;color:#acb6b3;border-top:1px solid #374140;padding-top:14px}
+@media(max-width:760px){section{grid-template-columns:repeat(3,1fr);padding-bottom:8px}section .voice{grid-column:1/-1;padding:4px 0}main{padding-inline:14px}output{flex-basis:100%}}
+</style>
+<main>
+<header><small>TimeLight / Dynamic Combat Audio</small><small>1.4.0 &nbsp; / &nbsp; Offline</small></header>
+<h1>Injury voices</h1>
+<p>Pick a waveform to hear one reaction, or a name to play a row. These clips play only in this browser.</p>
+<div class="controls"><output aria-live="polite">36 clips &middot; Original speed</output><button id="all">Play all</button><button id="stop">Stop</button></div>
+<div id="bank"></div>
+<footer><span>One variation per reaction. In game, delivery changes with each hit.</span><span>Dry voice &middot; 1x speed &middot; No background mix</span></footer>
+</main>
+<script>
+const clips=/*CLIPS*/;
+const nodes=[], player=new Audio(), statusText=document.querySelector('output');
+const inks=['#e6bf89','#e6bf89','#ed977e','#ed977e','#b4d990','#79c8d4'];
+let row,timer,session=0;
+function stop(){
+ session++;clearTimeout(timer);player.pause();player.onended=null;
+ nodes.forEach(b=>b.classList.remove('playing'));
+ statusText.textContent='36 clips · Original speed';
+}
+function play(i,end){
+ stop();const token=session;
+ const clip=clips[i], btn=nodes[i];
+ btn.classList.add('playing');
+ statusText.textContent=clip.voice+' / '+clip.kind+' · '+clip.ms+' ms';
+ player.src=clip.src;player.volume=.78;
+ player.onended=()=>{
+  if(token!==session)return;
+  btn.classList.remove('playing');
+  if(i+1<end)timer=setTimeout(()=>play(i+1,end),260);
+ };
+ player.play().catch(()=>{if(token===session)statusText.textContent='Playback unavailable. Try another browser.'});
+}
+clips.forEach((clip,i)=>{
+ if(i%6===0){
+  row=document.createElement('section');row.style.setProperty('--ink',inks[i/6]);
+  const name=document.createElement('button');name.className='voice';
+  name.innerHTML='<span>&#9654;</span> '+clip.voice;name.onclick=()=>play(i,i+6);
+  row.append(name);document.querySelector('#bank').append(row);
+ }
+ const button=document.createElement('button');nodes.push(button);
+ button.setAttribute('aria-label',clip.voice+' '+clip.kind);
+ button.innerHTML='<svg viewBox="0 0 96 60" preserveAspectRatio="none" aria-hidden="true">'+clip.bars.map((v,j)=>{
+  const h=Math.max(2,v*.65);return '<rect fill="currentColor" x="'+(j*3)+'" y="'+(30-h/2)+'" height="'+h+'" width="2"/>';
+ }).join('')+'</svg>'+clip.kind;
+ button.onclick=()=>play(i,i+1);row.append(button);
+});
+document.querySelector('#stop').onclick=stop;
+document.querySelector('#all').onclick=()=>play(0,clips.length);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+</script>
+</html>

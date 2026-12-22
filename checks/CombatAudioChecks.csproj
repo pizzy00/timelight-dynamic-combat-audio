@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);CHECKS_STANDALONE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\AudioConfig.cs" Link="AudioConfig.cs" />
+    <Compile Include="..\src\CombatAudioSynth.cs" Link="CombatAudioSynth.cs" />
+  </ItemGroup>
+</Project>
