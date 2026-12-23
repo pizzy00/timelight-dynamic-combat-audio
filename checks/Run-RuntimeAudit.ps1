@@ -1,4 +1,4 @@
-# Run the 1.4.0 diagnostic fixture against the stock 0.43.3 Windows assemblies.
+# Run the 1.4.1 diagnostic fixture against the stock 0.46.2 Windows assemblies (or any -GameDir override).
 # Simulates host inputs and checks production code in a temporary process.
 [CmdletBinding()]
 param(
@@ -7,12 +7,12 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $GameDir) {
-    $GameDir = Join-Path $PSScriptRoot '..\..\timelight-mod-studio\meitou-0.43.3-win-x64\Meitou-0.43.3-win-x64'
+    $GameDir = Join-Path $PSScriptRoot '..\..\timelight-mod-studio\meitou-0.46.2-win-x64\Meitou-0.46.2-win-x64'
 }
 $game = (Resolve-Path -LiteralPath $GameDir).Path
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $version = (Get-Item -LiteralPath (Join-Path $game 'MeitouClient.dll')).VersionInfo.ProductVersion
-if ($version -notmatch '^0\.43\.3(\+|$)') { throw "Expected MeitouClient 0.43.3, found $version" }
+if ($version -notmatch '^0\.(43\.3|45\.\d+|46\.\d+)(\+|$)') { throw "Expected verified MeitouClient 0.43.3/0.45.x/0.46.x, found $version" }
 
 $sdk = dotnet --list-sdks | Where-Object { $_ -match '^9\.\d+\.\d+ \[' } | Select-Object -Last 1
 if ($sdk -notmatch '^(\S+) \[(.+)\]') { throw 'Install the .NET 9 SDK for the C# compiler.' }

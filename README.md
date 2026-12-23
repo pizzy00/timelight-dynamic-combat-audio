@@ -1,6 +1,6 @@
 # TimeLight Dynamic Combat Audio [MeitouClient Only]
 
-> **MeitouClient Only (Requires MeitouClient 0.43.3):** This C# code mod uses MeitouClient API 4 audio streams (`ModContext.Streams`), projectile feeds (`ModContext.AddProjectileFeed`), combat hit feeds (`ModContext.AddCombatHitFeed`), and runtime hooks. It does **not** work in stock Kenshi or RE_Kenshi.
+> **MeitouClient Only (Requires MeitouClient 0.32.0+, verified on 0.46.2):** This C# code mod uses MeitouClient API 4 audio streams (`ModContext.Streams`), projectile feeds (`ModContext.AddProjectileFeed`), combat hit feeds (`ModContext.AddCombatHitFeed`), and runtime hooks. It does **not** work in stock Kenshi or RE_Kenshi.
 
 > **Beta / Work in Progress:** This mod is an active work in progress and there may be bugs. Please report bugs and issues on the official MeitouClient Modding Discord: https://discord.gg/uz6HxCxSWx
 
@@ -8,7 +8,7 @@
 
 ## Try it in a minute
 
-Extract the ZIP into your Kenshi `mods` directory. The resulting path should be `mods/TimeLightDynamicCombatAudio/meitou.json`. Enable `TimeLightDynamicCombatAudio.mod` in the MeitouClient launcher and load a save. This build targets the [official Windows 0.43.3 release](https://github.com/VlcekM/MeitouClient/releases/tag/v0.43.3).
+Extract the ZIP into your Kenshi `mods` directory. The resulting path should be `mods/TimeLightDynamicCombatAudio/meitou.json`. Enable `TimeLightDynamicCombatAudio.mod` in the MeitouClient launcher and load a save. `meitou.json` uses open-ended compatibility (`>=0.32.0`) so future MeitouClient releases load it automatically unless an API change requires an update. Verified on [official Windows 0.46.2](https://github.com/VlcekM/MeitouClient/releases/tag/v0.46.2).
 
 Open the console with `~` and run `combataudio status`, then `combataudio duel`. Try `combataudio swing katana`, `combataudio swing axe` and `combataudio speedtest warp`. The speed test changes preview playback. For a comparison during a fight, toggle `combataudio off` and `combataudio on`. Those switches save your preference. Back up `timelight-combat-audio.json` before replacing an existing installation.
 
@@ -46,7 +46,7 @@ The optional Python 3 control panel binds to this computer by default. Keep it o
 Use the .NET 9 SDK. Replace the example directory with the extracted official client folder that contains `MeitouClient.dll`.
 
 ```powershell
-$gameDir = 'C:\Games\Meitou-0.43.3-win-x64'
+$gameDir = 'C:\Games\Meitou-0.46.2-win-x64'
 dotnet build -c Release "-p:GameDir=$gameDir"
 dotnet run --project checks/CombatAudioChecks.csproj -c Release
 python -B checks/check_webgui.py

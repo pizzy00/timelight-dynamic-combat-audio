@@ -112,7 +112,7 @@ public sealed class CombatAudioSettingsData
 
 internal static class AudioConfig
 {
-	public const string Version = "1.4.0";
+	public const string Version = "1.4.1";
 
 	public const string FileName = "timelight-combat-audio.json";
 

@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    TimeLight Dynamic Combat Audio [MeitouClient Only] 1.4.0:
+    TimeLight Dynamic Combat Audio [MeitouClient Only] 1.4.1:
     Standalone procedural combat audio mod (weapon-aware sword swings, forged-steel clashes,
     arrow/bolt/harpoon acoustics with Doppler fly-bys, sex/race battle voices, creature combat foley,
     real-time varispeed slow-mo/turbo, TTS voice ducking, on-camera/squad focus, and Wwise town hammer/lockpick mute firewall)
-    for MeitouClient 0.43.3.
+    for MeitouClient 0.32.0+ (verified on 0.46.2).
     GPL-3.0-or-later.
 
     Build:   dotnet build -c Release -p:GameDir=<folder that holds MeitouClient.dll>
@@ -15,7 +15,7 @@
     <OutputType>Library</OutputType>
     <AssemblyName>TimeLightDynamicCombatAudio</AssemblyName>
     <RootNamespace>TimeLightCombatAudio</RootNamespace>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <Product>TimeLight Dynamic Combat Audio [MeitouClient Only]</Product>
     <AssemblyTitle>TimeLight Dynamic Combat Audio [MeitouClient Only]</AssemblyTitle>
     <Description>Standalone procedural dynamic combat audio (weapon swings, steel clashes, bolts/harpoons, battle voices, creature foley, varispeed slow-mo, TTS ducking, and Wwise town hammer/lockpick mute) for Kenshi on MeitouClient</Description>
@@ -35,7 +35,7 @@
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
-    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\timelight-mod-studio\meitou-0.43.3-win-x64\Meitou-0.43.3-win-x64\</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\timelight-mod-studio\meitou-0.46.2-win-x64\Meitou-0.46.2-win-x64\</GameDir>
     <PackageDir Condition="'$(PackageDir)' == ''">$(MSBuildThisFileDirectory)out\TimeLightDynamicCombatAudio\</PackageDir>
     <GameFolder>$([MSBuild]::EnsureTrailingSlash('$(GameDir)'))</GameFolder>
     <ModFolder>$([MSBuild]::EnsureTrailingSlash('$(PackageDir)'))</ModFolder>

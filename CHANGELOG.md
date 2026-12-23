@@ -2,6 +2,12 @@
 
 All notable changes to TimeLight Dynamic Combat Audio [MeitouClient Only].
 
+## 1.4.1 (2026-12-23, Beta)
+
+- Removed the restrictive `<0.43.4` upper cap from `meitou.json` (`gameVersion` is now `>=0.32.0`) so MeitouClient updates load the mod automatically without needing a version bump on every release unless an API change breaks compatibility.
+- Rebuilt and verified on official stable MeitouClient 0.46.2 (with backward-compatibility check on 0.45.0).
+- Includes voice-cap escalation protection so critical KO, limb-crushed, limb-loss, and death reactions are never starved by prior ordinary hurt voices from the same character.
+
 ## 1.4.0 (Beta)
 
 - Target MeitouClient 0.43.3. The earlier show build used 0.30.2.

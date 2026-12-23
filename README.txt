@@ -1,7 +1,7 @@
-TimeLight Dynamic Combat Audio [MeitouClient Only] v1.4.0 (Beta / WIP)
+TimeLight Dynamic Combat Audio [MeitouClient Only] v1.4.1 (Beta / WIP)
 =======================================================================
 
-MEITOUCLIENT ONLY (Requires MeitouClient 0.43.3)
+MEITOUCLIENT ONLY (Requires MeitouClient 0.32.0+, verified on 0.46.2)
 This C# code mod requires MeitouClient API 4 and does not run in stock Kenshi or RE_Kenshi.
 
 BETA / WIP & AI DISCLOSURE
