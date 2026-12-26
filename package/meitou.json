@@ -4,6 +4,6 @@
   "apiVersion": 4,
   "entry": "TimeLightCombatAudio.CombatAudioEntry",
   "assemblies": ["TimeLightDynamicCombatAudio.dll"],
-  "version": "1.4.1",
+  "version": "1.4.3",
   "gameVersion": ">=0.32.0"
 }

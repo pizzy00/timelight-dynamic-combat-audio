@@ -421,12 +421,18 @@ internal static class CombatAudioEngine
 			_entryPosField = entryType.GetField("Position", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) ?? throw new MissingFieldException("CharacterSounds.Entry.Position");
 			_entryProfileField = entryType.GetField("Profile", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) ?? throw new MissingFieldException("CharacterSounds.Entry.Profile");
 			_entrySpeedField = entryType.GetField("Speed", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			MethodInfo original = AccessTools.Method(typeof(CharacterSounds), "Fire", new Type[3]
+			MethodInfo original = AccessTools.Method(typeof(CharacterSounds), "Fire", new Type[4]
+			{
+				entryType,
+				typeof(AnimationSoundEvent),
+				typeof(float),
+				typeof(bool)
+			}) ?? AccessTools.Method(typeof(CharacterSounds), "Fire", new Type[3]
 			{
 				entryType,
 				typeof(AnimationSoundEvent),
 				typeof(float)
-			}) ?? throw new MissingMethodException("CharacterSounds.Fire(Entry, AnimationSoundEvent, float)");
+			}) ?? throw new MissingMethodException("CharacterSounds.Fire(Entry, AnimationSoundEvent, float[, bool])");
 			context.Harmony.Patch(original, new HarmonyMethod(typeof(CombatAudioEngine), "CharacterSoundsFirePrefix"));
 		});
 		tryPatch("ModContext.AddProjectileFeed (arrows, bolts & harpoons)", delegate
@@ -480,15 +486,30 @@ internal static class CombatAudioEngine
 			});
 			if (tryGet != null)
 			{
-				_fnTryGetWwiseSwitch = (TryGetWwiseGroupValue)Delegate.CreateDelegate(typeof(TryGetWwiseGroupValue), tryGet);
+				try
+				{
+					_fnTryGetWwiseSwitch = (TryGetWwiseGroupValue)Delegate.CreateDelegate(typeof(TryGetWwiseGroupValue), tryGet);
+				}
+				catch (Exception ex)
+				{
+					Log.Error("WwisePlayer.TryGetGroupValue signature changed, switch lookup disabled: " + ex.Message);
+					_fnTryGetWwiseSwitch = null;
+				}
 			}
-			MethodInfo postNow = AccessTools.Method(typeof(WwisePlayer), "PostNow", new Type[4]
+			MethodInfo postNow = AccessTools.Method(typeof(WwisePlayer), "PostNow", new Type[5]
+			{
+				typeof(uint),
+				typeof(ulong),
+				typeof(double),
+				typeof(uint),
+				typeof(float)
+			}) ?? AccessTools.Method(typeof(WwisePlayer), "PostNow", new Type[4]
 			{
 				typeof(uint),
 				typeof(ulong),
 				typeof(double),
 				typeof(uint)
-			}) ?? throw new MissingMethodException("WwisePlayer.PostNow(uint, ulong, double, uint)");
+			}) ?? throw new MissingMethodException("WwisePlayer.PostNow(uint, ulong, double, uint[, float])");
 			context.Harmony.Patch(postNow, new HarmonyMethod(typeof(CombatAudioEngine), "WwisePlayerPostNowPrefix"));
 		});
 		Log.Info("Dynamic Combat Audio engine ready (API 4 ModContext.Streams + AddProjectileFeed, " + CombatTechniqueEvents.Count + " combat swing event(s) indexed, streams=" + (_streams != null) + ")");

@@ -2,6 +2,19 @@
 
 All notable changes to TimeLight Dynamic Combat Audio [MeitouClient Only].
 
+## 1.4.3 (2026-12-26, Beta)
+
+- Removed the upper `<0.52.0` cap from `meitou.json` (`gameVersion` is now `>=0.32.0`) so future MeitouClient updates keep loading the mod without waiting on a manifest bump.
+- Updated `TimeLightDynamicCombatAudio.mod` description from `1.4.0` to `1.4.3` via `package/make-mod-file.ps1`.
+- Hardened `WwisePlayer.TryGetGroupValue` delegate binding so a future signature change disables only the switch lookup instead of preventing `WwisePlayer.PostNow` from patching.
+- Rebuilt cleanly against official stable MeitouClient 0.52.0 (0 warnings, 0 errors); verified all Harmony target methods and parameter names on 0.52.0.
+
+## 1.4.2 (2026-12-26, Beta)
+
+- Updated `CharacterSounds.Fire` Harmony lookup to try the MeitouClient 0.51.0 4-parameter overload `(Entry, AnimationSoundEvent, float, bool)` first with automatic fallback to the 3-parameter overload `(Entry, AnimationSoundEvent, float)`.
+- Updated `WwisePlayer.PostNow` Harmony lookup to try the MeitouClient 0.51.0 5-parameter overload `(uint, ulong, double, uint, float)` first with automatic fallback to the 4-parameter overload `(uint, ulong, double, uint)`.
+- Updated `meitou.json` `gameVersion` range to `>=0.32.0 <0.52.0` and rebuilt cleanly against official stable MeitouClient 0.51.0.
+
 ## 1.4.1 (2026-12-23, Beta)
 
 - Removed the restrictive `<0.43.4` upper cap from `meitou.json` (`gameVersion` is now `>=0.32.0`) so MeitouClient updates load the mod automatically without needing a version bump on every release unless an API change breaks compatibility.
